@@ -1,0 +1,133 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>button lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+body{ padding:48px clamp(20px,5vw,56px) 120px; }
+.lab-h{ font-family:var(--font-mono); font-size:12px; letter-spacing:.14em;
+        text-transform:uppercase; color:var(--blue); margin:0 0 6px; }
+.lab-note{ font-size:14px; color:var(--ink-3); margin:0 0 22px; max-width:60ch; }
+.lab-row{ display:flex; flex-wrap:wrap; gap:16px; margin-bottom:14px; }
+.lab-block{ padding:34px 0 40px; border-top:1px solid var(--line); }
+.lab-block:first-of-type{ border-top:0; }
+
+/* ── shared pixel-button chassis ──────────────────────────
+   every dimension is a whole 6px dither cell. */
+.px{
+  --cell:6px;
+  position:relative; isolation:isolate;
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:16px 26px;
+  font-family:var(--font-display); font-weight:400; font-size:19px;
+  letter-spacing:.01em; text-transform:lowercase;
+  text-decoration:none; cursor:pointer;
+  border:0; border-radius:0; background:var(--ink); color:#fff;
+  transition:transform .09s steps(2,end), filter .09s steps(2,end),
+             background .15s ease, color .15s ease;
+}
+
+/* A ── slab: square, one hard shadow */
+.a{ filter:drop-shadow(6px 6px 0 var(--blue-line)); }
+.a:hover{ background:var(--blue); transform:translate(-3px,-3px);
+          filter:drop-shadow(9px 9px 0 var(--blue-line)); }
+.a:active{ transform:translate(6px,6px); filter:drop-shadow(0 0 0 var(--blue-line)); }
+.a.ghost{ background:var(--ink); color:var(--ink); }
+.a.ghost::before{ content:""; position:absolute; inset:4px; background:#fff; z-index:-1; }
+.a.ghost:hover{ background:var(--blue); color:var(--blue); }
+
+/* B ── notch: two-step staircase corners */
+.b{
+  --notch:polygon(
+    0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0,
+    calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px,
+    calc(100% - 6px) 12px, 100% 12px,
+    100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px),
+    calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px),
+    calc(100% - 12px) 100%, 12px 100%,
+    12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
+  clip-path:var(--notch);
+  filter:drop-shadow(6px 6px 0 var(--blue-line));
+}
+.b:hover{ background:var(--blue); transform:translate(-3px,-3px);
+          filter:drop-shadow(9px 9px 0 var(--blue-line)); }
+.b:active{ transform:translate(6px,6px); filter:drop-shadow(0 0 0 var(--blue-line)); }
+.b.ghost{ color:var(--ink); }
+.b.ghost::before{ content:""; position:absolute; inset:4px; background:#fff;
+                  clip-path:var(--notch); z-index:-1; }
+.b.ghost:hover{ background:var(--blue); color:var(--blue); }
+
+/* C ── chamfer: single-cell cut corners, one-cell frame */
+.c{
+  --cut:polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px),
+                calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+  clip-path:var(--cut);
+  filter:drop-shadow(6px 6px 0 var(--blue));
+}
+.c::before{ content:""; position:absolute; inset:5px; clip-path:var(--cut);
+            background:var(--blue); z-index:-1; }
+.c:hover{ transform:translate(-3px,-3px); filter:drop-shadow(9px 9px 0 var(--blue)); }
+.c:active{ transform:translate(6px,6px); filter:drop-shadow(0 0 0 var(--blue)); }
+.c.ghost{ background:var(--blue); color:var(--blue); }
+.c.ghost::before{ background:#fff; }
+.c.ghost:hover{ color:var(--blue-bright); }
+
+/* D ── stacked: two offset plates, dither dot on the ghost */
+.d{
+  filter:drop-shadow(6px 6px 0 var(--blue)) drop-shadow(6px 6px 0 var(--blue-line));
+}
+.d:hover{ background:var(--blue); transform:translate(-3px,-3px); }
+.d:active{ transform:translate(9px,9px);
+           filter:drop-shadow(0 0 0 var(--blue)) drop-shadow(0 0 0 var(--blue-line)); }
+.d.ghost{ background:var(--ink); color:var(--ink); }
+.d.ghost::before{ content:""; position:absolute; inset:4px; z-index:-1;
+  background:#fff var(--dot); background-size:6px 6px; }
+.d.ghost:hover{ background:var(--blue); color:var(--blue); }
+</style>
+
+<div class="lab-block">
+  <p class="lab-h">current</p>
+  <p class="lab-note">Inter 600, 10px radius, no shadow.</p>
+  <div class="lab-row">
+    <a class="btn btn--solid" href="#">Request a quote</a>
+    <a class="btn btn--ghost" href="#">How switching works</a>
+  </div>
+</div>
+
+<div class="lab-block">
+  <p class="lab-h">A &mdash; slab</p>
+  <p class="lab-note">Square corners, display face, one hard 1-cell shadow in the artwork's light ink. Hover lifts a half-cell, click drops it flush into the shadow.</p>
+  <div class="lab-row">
+    <a class="px a" href="#">Request a quote</a>
+    <a class="px a ghost" href="#">How switching works</a>
+  </div>
+</div>
+
+<div class="lab-block">
+  <p class="lab-h">B &mdash; notch</p>
+  <p class="lab-note">Same chassis, corners cut as a two-step staircase on the 6px cell &mdash; the same stepped silhouette the dithered cloud has.</p>
+  <div class="lab-row">
+    <a class="px b" href="#">Request a quote</a>
+    <a class="px b ghost" href="#">How switching works</a>
+  </div>
+</div>
+
+<div class="lab-block">
+  <p class="lab-h">C &mdash; chamfer</p>
+  <p class="lab-note">One-cell cut corners, a one-cell dark frame on both buttons, shadow in the deep blue. Heaviest of the four.</p>
+  <div class="lab-row">
+    <a class="px c" href="#">Request a quote</a>
+    <a class="px c ghost" href="#">How switching works</a>
+  </div>
+</div>
+
+<div class="lab-block">
+  <p class="lab-h">D &mdash; stacked</p>
+  <p class="lab-note">Two offset plates, light over dark, like a misregistered print. Ghost is filled with the site's dither dot.</p>
+  <div class="lab-row">
+    <a class="px d" href="#">Request a quote</a>
+    <a class="px d ghost" href="#">How switching works</a>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+# Loose PNGs at the repo root are byte-identical duplicates of the files in
+# assets/img/ (the ones the site actually loads). Kept out of history so the
+# artwork lives in exactly one place.
+/82850474-a23a-414d-884f-bb9cd5ebf988.png
+/Untitled.png
+/Untitled2.png
+/Untitled-dithered.png
+/Untitled2-dithered.png
+/cloudbg.png
+/fish1.png
+/fish2.png
+/fish3.png
+/fish4.png
+
+# Claude Code local overrides (launch.json IS tracked — it runs the preview)
+.claude/settings.local.json
+
+# OS cruft
+Thumbs.db
+desktop.ini
+.DS_Store
