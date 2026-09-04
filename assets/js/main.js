@@ -54,7 +54,7 @@
 
   var status = document.getElementById('qform-status');
   // EDIT: the address the mailto fallback sends to
-  var FALLBACK_EMAIL = 'hello@example.com';
+  var FALLBACK_EMAIL = 'hello@werunweb.com';
 
   function say(msg, kind) {
     if (!status) return;

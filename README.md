@@ -1,4 +1,4 @@
-# We Work Web — marketing site
+# We Run Web — marketing site
 
 Static site. No build step, no dependencies, no framework. Three files do the work:
 
@@ -24,7 +24,7 @@ Everything below is a placeholder. Search for the string in brackets and replace
 | What | Where | Notes |
 |---|---|---|
 | **Testimonials** | `#work` section | **Four fake-looking placeholder cards. Read the note below.** |
-| `hello@example.com` | `index.html` ×3, `main.js` | Your real address |
+| ~~`hello@example.com`~~ | `index.html` ×2, `main.js` | Done — set to `hello@werunweb.com`. Create that forwarder in Namecheap or mail to it bounces. |
 | `[your phone number]` | `index.html` ×2 | Real number, and fix the `tel:` href |
 | `[your town]` | footer | |
 | `[$ your cap]` | `#buyout` | The most you'll credit against a buyout |
@@ -49,12 +49,12 @@ doubt the whole page is built around.
 
 ### The name
 
-The name is **We Work Web** (decided; domain being registered). It appears in
+The name is **We Run Web** (decided; live at werunweb.com). It appears in
 `index.html` only — title, `og:title`, the nav `aria-label`, the two brand
 lockups and the copyright — plus the comment at the top of `styles.css`. It
 isn't used in the JS.
 
-The wordmark is set lowercase, `we work web`, because Departure Mono's
+The wordmark is set lowercase, `we run web`, because Departure Mono's
 lowercase is a small-cap form and mixing it with real capitals gives two
 different cap heights on one line. Keep it lowercase if you keep the font.
 
