@@ -91,11 +91,74 @@
 
   var lastRun = null;
 
+  /* ---- the breathing ellipsis -------------------------------
+     1,2,3,2 and round again, which reads as ". .. ... .. . .. ..."
+     - the same ping-pong the fish's tail beat uses in fish.js,
+     for the same reason: it turns round instead of snapping back.
+
+     One interval drives every dot on the page, and it only runs
+     while a check does. The dots live in their own span so the
+     status line and the button keep a fixed width as they come and
+     go; a button that grows and shrinks a character at a time is
+     the thing that actually reads as broken.
+
+     They are aria-hidden: #seo-status is a live region, and four
+     announcements a second is not information. */
+
+  var DOT_CYCLE = [1, 2, 3, 2];
+  var DOT_BEAT  = 260;
+
+  var dotTimer = null;
+  var dotStep  = 0;
+  var dotText  = '.';
+
+  function stillFrame() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function dotSpan() {
+    var s = document.createElement('span');
+    s.className = 'seo__dots';
+    s.setAttribute('aria-hidden', 'true');
+    s.textContent = dotText;          // seeded, so a new span is never blank
+    return s;
+  }
+
+  function writeDots() {
+    var all = document.querySelectorAll('.seo__dots');
+    for (var i = 0; i < all.length; i++) all[i].textContent = dotText;
+  }
+
+  function paintDots() {
+    dotText = new Array(DOT_CYCLE[dotStep++ % DOT_CYCLE.length] + 1).join('.');
+    writeDots();
+  }
+
+  function dotsRun() {
+    if (dotTimer) return;
+    // reduced motion: a plain ellipsis that sits there
+    if (stillFrame()) { dotText = '...'; writeDots(); return; }
+    dotStep = 0;
+    paintDots();
+    dotTimer = setInterval(paintDots, DOT_BEAT);
+  }
+
+  function dotsHalt() {
+    if (dotTimer) { clearInterval(dotTimer); dotTimer = null; }
+  }
+
   /* ---- plumbing -------------------------------------------- */
 
   function say(msg, kind) {
     status.textContent = msg;
     status.className = 'seo__status' + (kind ? ' is-' + kind : '');
+  }
+
+  // a message that is waiting on something, with the ellipsis running
+  function sayWaiting(msg) {
+    say(msg);
+    status.appendChild(dotSpan());
+    dotsRun();
   }
 
   /* opts.timeout   per-attempt limit, overriding TIMEOUT
@@ -506,8 +569,9 @@
     input.value = u.hostname + (u.pathname === '/' ? '' : u.pathname);
     out.hidden = true;
     btn.disabled = true;
-    btn.textContent = 'checking...';
-    say('Fetching ' + u.hostname + ' - this takes a few seconds.');
+    btn.textContent = 'checking';
+    btn.appendChild(dotSpan());
+    sayWaiting('Fetching ' + u.hostname + ' - this takes a few seconds');
 
     var origin = u.origin;
     var scheme = u.protocol;
@@ -517,6 +581,7 @@
     function done(msg, kind) {
       if (!mineStill()) return false;
       runId++;                       // orphan anything still in flight
+      dotsHalt();
       say(msg, kind);
       btn.disabled = false;
       btn.textContent = 'run the check';
@@ -526,7 +591,7 @@
     // A big homepage through a public proxy is genuinely slow, so say so
     // rather than leaving a button that looks stuck.
     var nudge = setTimeout(function () {
-      if (mineStill()) say('Still going. Bigger sites take longer to read.');
+      if (mineStill()) sayWaiting('Still going. Bigger sites take longer to read');
     }, 9000);
 
     var giveUp = setTimeout(function () {
@@ -546,7 +611,7 @@
       })
       .then(function (html) {
         if (!mineStill()) throw new Error('abandoned');
-        say('Reading robots.txt and sitemap.xml...');
+        sayWaiting('Reading robots.txt and sitemap.xml');
         return Promise.all([
           html,
           fetchQuiet(origin + '/robots.txt'),

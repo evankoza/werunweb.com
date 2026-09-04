@@ -444,6 +444,12 @@ p:last-child{ margin-bottom:0; }
 .seo__status{ margin:14px 0 0; font-size:14.5px; min-height:1.2em; color:var(--ink-3); }
 .seo__status.is-err{ color:var(--bad); }
 
+/* The waiting ellipsis, driven from seo.js. Three characters are always
+   reserved, so the status line and the button hold their width while the
+   dots come and go - in the button that matters, because it is a
+   monospace and every dot would otherwise shove the label sideways. */
+.seo__dots{ display:inline-block; width:3ch; text-align:left; }
+
 .seo__small{ margin:16px 0 0; font-size:13.5px; color:var(--ink-3); max-width:64ch; }
 
 /* -- the result -------------------------------------------- */
