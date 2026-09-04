@@ -102,7 +102,6 @@
   var elUpNote = document.getElementById('seo-upnote');
   var elFor    = document.getElementById('seo-for');
   var elList   = document.getElementById('seo-list');
-  var elCta    = document.getElementById('seo-cta-line');
 
   var lastRun = null;
 
@@ -559,15 +558,12 @@
 
     elList.hidden = !elList.children.length;
 
-    var broken = 0, ran = 0;
+    // Not shown any more - the list speaks for itself - but still counted,
+    // because it goes into the quote form with the handoff below.
+    var broken = 0;
     for (var m = 0; m < checks.length; m++) {
-      if (checks[m].state === 'skip') continue;
-      ran++;
-      if (checks[m].state !== 'pass') broken++;
+      if (checks[m].state !== 'pass' && checks[m].state !== 'skip') broken++;
     }
-    elCta.textContent = broken
-      ? broken + ' of the ' + ran + ' things we could check need work. Most are an afternoon; one or two mean rebuilding the page.'
-      : 'Nothing here needs our help. Keep it up.';
 
     lastRun = { host: ctx.host, href: ctx.href, score: score, broken: broken };
 

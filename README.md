@@ -141,10 +141,17 @@ to 1 first.
 ### What the list shows
 
 Failures and warnings only, worst first, plus anything we couldn't check.
-**Passing checks are not listed** — the count line under the list ("5 of the 13
-things we could check need work") is what carries them, so the panel isn't
-claiming everything unlisted is broken. When a site has nothing wrong the list
-hides itself and the line reads "Nothing here needs our help."
+**Passing checks are not listed, and no total is printed on the panel** — the
+section copy above it ("Fifteen checks, about ten seconds") is the only place
+the count appears now. The list has never claimed to be exhaustive, so this is
+a shorter panel rather than a different claim, but it is the reason that line
+of copy should stay put.
+
+The flag count is still computed, because the handoff button writes it into the
+quote form's message box along with the address and the score.
+
+When a site passes everything the list hides itself, the score reads 100, and
+the headroom note says there is genuinely little for us to do.
 
 ### The proxy, which you need to replace
 
