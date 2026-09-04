@@ -198,7 +198,9 @@ p:last-child{ margin-bottom:0; }
   display:inline-flex; align-items:center; gap:10px;
   color:var(--blue); text-decoration:none; flex:none;
 }
-.brand__mark{ width:34px; height:22px; }
+/* 20x29 cells at 1 css px each - any other size lands cells on fractional
+   pixels and the dither goes soft. Scale by whole multiples only. */
+.brand__mark{ width:20px; height:29px; flex:none; }
 .brand__word{
   font-family:var(--font-display); font-weight:700;
   font-size:25px; color:var(--ink); letter-spacing:0.01em;
