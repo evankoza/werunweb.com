@@ -23,9 +23,9 @@ Everything below is a placeholder. Search for the string in brackets and replace
 
 | What | Where | Notes |
 |---|---|---|
-| **Testimonials** | `#work` section | **Four fake-looking placeholder cards. Read the note below.** |
+| **Testimonials** | `#work` section | **Parked** — commented out 2026-09-03, to return with real quotes. |
 | ~~`hello@example.com`~~ | `index.html` ×2, `main.js` | Done — set to `hello@werunweb.com`. Create that forwarder in Namecheap or mail to it bounces. |
-| `[your phone number]` | `index.html` ×2 | Real number, and fix the `tel:` href |
+| ~~`[your phone number]`~~ | `index.html` ×2 | Done — 226 378 5926, `tel:+12263785926`. |
 | ~~`[your town]`~~ | footer | Done — London. |
 | `[$ your cap]` | `#buyout` | The most you'll credit against a buyout |
 | "within two working days" | `#quote`, FAQ | Only promise what you'll hit |
