@@ -7,6 +7,7 @@ index.html
 assets/css/styles.css
 assets/js/fish.js     <- the hero animation
 assets/js/main.js     <- nav + quote form
+assets/js/seo.js      <- the SEO checker
 ```
 
 Open `index.html` in a browser, or serve the folder:
@@ -83,6 +84,78 @@ enquiry.
 
 Built in: a honeypot field bots fill in and humans can't see, required-field
 validation with `aria-invalid` styling, and a status line wired to `aria-live`.
+
+---
+
+## The SEO check
+
+`assets/js/seo.js`, the `#check` section. Someone types their address, we read
+their homepage the way a search engine would, and give them a score out of 100
+plus the headroom above it. It's a lead magnet: the "get a quote to fix this"
+button drops the address, the score and the flag count straight into the quote
+form's message box.
+
+### What it actually reads
+
+Three requests: the page itself, `/robots.txt` and `/sitemap.xml`. **It is not
+a crawler** — it never follows a link. Fifteen checks are scored off those:
+title, meta description, H1, H2s, image `alt` coverage, viewport, HTTPS,
+canonical, Open Graph, JSON-LD, word count, internal link count, `lang`,
+sitemap and robots.txt. Each has a weight; the fifteen add to 100. They live in
+`runChecks()` and nowhere else, so that's the one place to tune.
+
+A check we genuinely couldn't run — usually robots.txt when the raw proxies are
+rate limited — is marked `skip`, and **its weight leaves the total on both
+sides**, so the score is out of what we could actually see. Not being able to
+look is never scored as a fault on their site.
+
+The headroom is `(TARGET - score) / score`, where `TARGET` is 96 — what a site
+we'd built would score, not 100, because two of the checks depend on things we
+don't always control. The divisor has a floor of 8 so a site scoring 3 isn't
+told we can improve it by 3000%, and the result is capped at 150%. **The copy
+says out loud that it's a lift on the score, not a traffic promise.** Don't
+quietly reword that into one — we can't back it.
+
+### The proxy, which you need to replace
+
+A browser can't fetch another origin, and there's no back end here, so the page
+comes through a public reader. Measured 2026-09-03 from a cold browser:
+
+| | |
+|---|---|
+| `r.jina.ai` | **200 in 0.3s**, and 1.5s on a 700KB page |
+| `api.allorigins.win` | timeout, then 429 |
+| `api.codetabs.com` | timeout, then 429 |
+| `corsproxy.io` | 401, wants a paid key |
+| `cors.lol`, `thingproxy` | dead |
+
+allorigins and codetabs both rate limited us inside a single afternoon of
+testing. **That is the whole argument for `ENDPOINT`.** Put a ten-line
+Cloudflare Worker behind it — fetch `?url=`, echo the body with an
+`Access-Control-Allow-Origin` header — and set `ENDPOINT` at the top of
+`seo.js`. The public list is then ignored.
+
+`raw` on a proxy entry means it returns the file byte for byte. **Jina does
+not** — it renders the page in a headless browser and hands back the DOM. For
+the page that's an improvement: it's closer to what Google indexes, and it sees
+content that only appears after JS runs. For robots.txt and sitemap.xml it's
+useless, because it renders those too and gives back the site's own text — so
+those two ask for a raw proxy only, and skip rather than guess.
+
+Rendering is also why there's no longer a page-weight check: the same site
+measures ~20× heavier through jina than through a raw proxy, so it would have
+failed every Squarespace and Wix site for a reason that was ours, not theirs.
+
+Timings: `TIMEOUT` 9s per attempt, 6s for robots.txt and sitemap.xml (one
+attempt — chasing a file that usually isn't there used to blow the budget), and
+a `DEADLINE` of 34s for the whole run, after which the visitor gets a "send it
+to us and we'll look by hand" message rather than a button that looks stuck. A
+`runId` counter means a slow reply landing after we've given up can't overwrite
+what's on screen.
+
+Sites behind Cloudflare's bot protection will refuse the proxy. That's handled
+as an error message, not a zero — scoring a site we couldn't read would be
+worse than admitting we couldn't read it.
 
 ---
 

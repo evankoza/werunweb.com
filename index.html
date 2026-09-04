@@ -58,6 +58,7 @@
       <a href="#services">What we do</a>
       <a href="#switch">Switching</a>
       <a href="#buyout">Contract buyout</a>
+      <a href="#check">Free SEO check</a>
       <!-- Clients link parked with the testimonials section -->
       <a href="#faq">FAQ</a>
     </nav>
@@ -72,6 +73,7 @@
     <a href="#services">What we do</a>
     <a href="#switch">Switching</a>
     <a href="#buyout">Contract buyout</a>
+    <a href="#check">Free SEO check</a>
     <!-- Clients link parked with the testimonials section -->
     <a href="#faq">FAQ</a>
     <a class="btn btn--solid" href="#quote">Request a quote</a>
@@ -321,12 +323,74 @@
   </div>
 </section>
 
+<!-- ─────────────────────────  SEO CHECK  ───────────────────────── -->
+<section class="section" id="check">
+  <div class="wrap wrap--narrow">
+    <header class="section__head">
+      <p class="kicker">04 &mdash; Free, no email needed</p>
+      <h2 class="section__title">how is your site doing on google?</h2>
+      <p class="section__lead">
+        Put your address in and we'll read the page the way a search engine does, then
+        score it. It's a rough number, not a full audit &mdash; but the things it looks at
+        are the things that are actually wrong with most local business websites.
+      </p>
+    </header>
+
+    <div class="seo__panel">
+      <form class="seo__form" id="seo-form" novalidate>
+        <label class="seo__field">
+          <span aria-hidden="true">https://</span>
+          <input type="text" id="seo-url" name="url" inputmode="url" autocomplete="url"
+                 spellcheck="false" placeholder="georgesbarbers.co.uk"
+                 aria-label="Your website address">
+        </label>
+        <button class="btn btn--pixel" type="submit" id="seo-go">run the check</button>
+      </form>
+
+      <p class="seo__status" id="seo-status" role="status" aria-live="polite"></p>
+
+      <p class="seo__small">
+        We read your homepage, your robots.txt and your sitemap &mdash; nothing else, and we
+        don't keep any of it. Fifteen checks, about ten seconds. Some sites sit behind a
+        firewall that won't let us read them; if yours does, we'll say so rather than
+        guess at a score.
+      </p>
+
+      <div class="seo__out" id="seo-out" hidden>
+        <p class="seo__for" id="seo-for"></p>
+
+        <div class="seo__result">
+          <div class="seo__cell">
+            <p class="kicker">Rough SEO score</p>
+            <p class="seo__num"><span id="seo-num">0</span><small>/100</small></p>
+            <div class="seo__meter" id="seo-meter" role="img"></div>
+            <p class="seo__verdict" id="seo-verdict"></p>
+          </div>
+          <div class="seo__cell">
+            <p class="kicker">What we'd lift it by</p>
+            <p class="seo__num seo__num--up">+<span id="seo-up">0</span><small>%</small></p>
+            <p class="seo__upnote" id="seo-upnote"></p>
+          </div>
+        </div>
+
+        <ul class="seo__list" id="seo-list"></ul>
+
+        <div class="seo__cta">
+          <p id="seo-cta-line"></p>
+          <a class="btn btn--solid" href="#quote" id="seo-handoff">Get a quote to fix this</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ══ PARKED ========================================================
      Testimonials, taken down 2026-09-03: the four cards were
      placeholders and the site had gone live. Bring back by deleting
      this wrapper - but only once there are REAL quotes with written
      permission. Restoring it also means renumbering the kickers below
-     (04/05 go back to 05/06) and restoring the three Clients nav links.
+     (05/06 go back to 06/07, and the SEO check above becomes 05) and
+     restoring the three Clients nav links.
      Comment delimiters inside were stripped so this wrapper is valid.
      ==================================================================
 
@@ -402,7 +466,7 @@
   <div class="wrap quote-grid">
 
     <div class="quote-grid__copy">
-      <p class="kicker">04 &mdash; Get a price</p>
+      <p class="kicker">05 &mdash; Get a price</p>
       <h2 class="section__title">tell us what you need.</h2>
       <p class="section__lead">
         No packages, no per-page pricing, no "starting from". You tell us what the
@@ -491,7 +555,7 @@
 <section class="section" id="faq">
   <div class="wrap wrap--narrow">
     <header class="section__head">
-      <p class="kicker">05 &mdash; Questions we get asked</p>
+      <p class="kicker">06 &mdash; Questions we get asked</p>
       <h2 class="section__title">the awkward ones, answered.</h2>
     </header>
 
@@ -601,6 +665,7 @@
       <div>
         <h4>Company</h4>
         <a href="#services">What we do</a>
+        <a href="#check">Free SEO check</a>
         <!-- Clients link parked with the testimonials section -->
         <a href="#faq">FAQ</a>
       </div>
@@ -626,5 +691,6 @@
 
 <script src="assets/js/fish.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/seo.js"></script>
 </body>
 </html>
