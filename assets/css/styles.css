@@ -496,6 +496,9 @@ p:last-child{ margin-bottom:0; }
   display:grid; grid-template-columns:1fr 1fr; gap:1px;
   background:var(--line); border:1px solid var(--line);
 }
+/* display:grid outranks the UA rule for [hidden], and the list is hidden
+   outright when a site has nothing wrong with it */
+.seo__list[hidden]{ display:none; }
 .seo__row{ background:var(--paper); padding:20px 22px 20px 44px; position:relative; }
 /* An odd number of checks leaves the last grid cell empty, and the gap
    colour shows through it as a stray grey tile. Let the last row span

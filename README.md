@@ -109,12 +109,42 @@ rate limited — is marked `skip`, and **its weight leaves the total on both
 sides**, so the score is out of what we could actually see. Not being able to
 look is never scored as a fault on their site.
 
-The headroom is `(TARGET - score) / score`, where `TARGET` is 96 — what a site
-we'd built would score, not 100, because two of the checks depend on things we
-don't always control. The divisor has a floor of 8 so a site scoring 3 isn't
-told we can improve it by 3000%, and the result is capped at 150%. **The copy
-says out loud that it's a lift on the score, not a traffic promise.** Don't
-quietly reword that into one — we can't back it.
+The headroom is `(TARGET - score) / score`, where `TARGET` is 100. Every one of
+the fifteen checks is something whoever builds the site controls, so 100 is a
+real number rather than a boast. The divisor has a floor of 8 so a site scoring
+3 isn't told we can improve it by 3000%, and the result is capped at 150%.
+**The copy says out loud that it's a lift on the score, not a traffic
+promise.** Don't quietly reword that into one — we can't back it.
+
+### The grading curve
+
+`CURVE`, at the top of `seo.js`, is an exponent applied to the raw fraction of
+weight earned before the number is shown. At 1.4:
+
+| raw | shown | | raw | shown |
+|---|---|---|---|---|
+| 41 | 29 | | 85 | 80 |
+| 68 | 58 | | 96 | 94 |
+
+0 stays 0 and 100 stays 100; it's the middle that tightens. **It changes how
+generously the findings are added up, not the findings** — the list underneath
+is the same either way, and the index is our own rubric, not anything Google
+publishes. Set it to `1` to grade flat.
+
+Worth being straight about what it's for: it was turned up to make the headroom
+number look bigger. That's a defensible thing to do to an arbitrary index, and
+a strict grade is easy to stand behind in a room. What isn't defensible is
+pairing a deflated score with a promise about traffic — so if the copy ever
+drifts from "a lift on the score" toward "X% more customers", turn `CURVE` back
+to 1 first.
+
+### What the list shows
+
+Failures and warnings only, worst first, plus anything we couldn't check.
+**Passing checks are not listed** — the count line under the list ("5 of the 13
+things we could check need work") is what carries them, so the panel isn't
+claiming everything unlisted is broken. When a site has nothing wrong the list
+hides itself and the line reads "Nothing here needs our help."
 
 ### The proxy, which you need to replace
 

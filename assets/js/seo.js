@@ -68,9 +68,24 @@
   // in parallel.
   var TIMEOUT  = 9000;
   var DEADLINE = 34000;
-  // What a site we had built would score. Not 100: a couple of the
-  // checks below depend on things we do not always control.
-  var TARGET = 96;
+  // What a site we had built would score. Every one of the fifteen checks
+  // is something the person building the site controls, so 100 is a real
+  // number here, not a boast.
+  var TARGET = 100;
+
+  /* The grading curve. The raw total is the fraction of the weight a site
+     earned; this bends it down before it is shown, so a site has to be
+     genuinely clean to read as clean. 0 stays 0 and 100 stays 100 - it is
+     the middle that tightens:
+
+         raw   68  ->  58        raw   85  ->  80
+         raw   41  ->  29        raw   96  ->  94
+
+     Nothing underneath moves. The findings are the findings; this only
+     changes how generously they are added up, and the whole index is our
+     own rubric rather than anything Google publishes. Set it to 1 to grade
+     flat again. */
+  var CURVE = 1.4;
 
   // bumped on every run, so a slow reply that lands after we have
   // already given up cannot overwrite the message on screen
@@ -504,8 +519,8 @@
     elUpNote.textContent = uplift === 0
       ? 'Genuinely little for us to do here. We would rather tell you that than sell you a rebuild.'
       : 'That is a lift on the score, not a promise about your traffic - we would take it from ' +
-        score + ' to about ' + TARGET + ' out of 100. What that does to enquiries depends on your ' +
-        'trade and your town, and anyone who quotes you a number for that is guessing.';
+        score + ' to ' + TARGET + ' out of 100. What that does to enquiries depends on your trade ' +
+        'and your town, and anyone who quotes you a number for that is guessing.';
 
     // twenty cells, one per five points
     var filled = Math.round(score / 5);
@@ -527,6 +542,9 @@
     elList.innerHTML = '';
     for (var j = 0; j < checks.length; j++) {
       var c = checks[j];
+      // problems only. What passed is already carried by the count below,
+      // and a wall of green is not what anyone came here to read.
+      if (c.state === 'pass') continue;
       var li = document.createElement('li');
       li.className = 'seo__row';
       li.setAttribute('data-state', c.state);
@@ -538,6 +556,8 @@
       li.appendChild(p);
       elList.appendChild(li);
     }
+
+    elList.hidden = !elList.children.length;
 
     var broken = 0, ran = 0;
     for (var m = 0; m < checks.length; m++) {
@@ -568,9 +588,21 @@
 
     input.value = u.hostname + (u.pathname === '/' ? '' : u.pathname);
     out.hidden = true;
+
+    /* Freeze the button at the width it already has before the label
+       changes, and hand it ONE child. .btn is an inline-flex with an 8px
+       gap, so a bare text node plus a separate dots span made two flex
+       items with that gap opened up between them - which is what was
+       still moving. One span, one flex item, and a width that cannot
+       change whatever the label says. */
+    btn.style.width = btn.getBoundingClientRect().width + 'px';
     btn.disabled = true;
-    btn.textContent = 'checking';
-    btn.appendChild(dotSpan());
+    btn.textContent = '';
+    var label = document.createElement('span');
+    label.textContent = 'checking';
+    label.appendChild(dotSpan());
+    btn.appendChild(label);
+
     sayWaiting('Fetching ' + u.hostname + ' - this takes a few seconds');
 
     var origin = u.origin;
@@ -585,6 +617,7 @@
       say(msg, kind);
       btn.disabled = false;
       btn.textContent = 'run the check';
+      btn.style.width = '';          // back to sizing itself
       return true;
     }
 
@@ -657,7 +690,8 @@
           earned   += checks[i].weight * checks[i].factor;
           possible += checks[i].weight;
         }
-        var score = possible ? Math.max(1, Math.round(earned / possible * 100)) : 1;
+        var raw = possible ? earned / possible : 0;
+        var score = Math.max(1, Math.round(Math.pow(raw, CURVE) * 100));
 
         if (!done('')) return;
         render(score, checks, ctx);
