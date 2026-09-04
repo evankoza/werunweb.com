@@ -26,7 +26,7 @@ Everything below is a placeholder. Search for the string in brackets and replace
 | **Testimonials** | `#work` section | **Four fake-looking placeholder cards. Read the note below.** |
 | ~~`hello@example.com`~~ | `index.html` ×2, `main.js` | Done — set to `hello@werunweb.com`. Create that forwarder in Namecheap or mail to it bounces. |
 | `[your phone number]` | `index.html` ×2 | Real number, and fix the `tel:` href |
-| `[your town]` | footer | |
+| ~~`[your town]`~~ | footer | Done — London. |
 | `[$ your cap]` | `#buyout` | The most you'll credit against a buyout |
 | "within two working days" | `#quote`, FAQ | Only promise what you'll hit |
 
