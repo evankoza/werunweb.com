@@ -96,8 +96,8 @@
     return data;
   }
 
-  function mailtoFallback(data) {
-    var lines = [
+  function enquiryText(data) {
+    return [
       'Name: '     + (data.name || ''),
       'Business: ' + (data.business || ''),
       'Email: '    + (data.email || ''),
@@ -107,12 +107,64 @@
       'Current provider: ' + (data.incumbent || '-'),
       '',
       (data.message || '')
-    ];
+    ].join('\n');
+  }
+
+  /* No endpoint set, so the enquiry has to leave through the visitor's own mail
+     app. We cannot tell whether that worked - a phone on webmail just does
+     nothing - so never rely on it alone. Open the mail app AND put the whole
+     enquiry on screen, copyable, with somewhere to send it. A failed mailto
+     then costs the visitor one paste instead of costing us the lead. */
+  function mailtoFallback(data) {
+    var body = enquiryText(data);
+    var subject = 'Quote request - ' + (data.business || data.name || '');
+
+    var panel = document.getElementById('recover');
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.id = 'recover';
+      panel.className = 'recover';
+      panel.setAttribute('role', 'group');
+      panel.setAttribute('aria-label', 'Your enquiry, ready to send');
+      form.parentNode.insertBefore(panel, form.nextSibling);
+    }
+
+    panel.innerHTML =
+      '<p class="recover__lead">Your enquiry is ready. We have tried to open your email app.</p>' +
+      '<p class="recover__sub">If nothing opened, copy this and send it to ' +
+        '<a href="mailto:' + FALLBACK_EMAIL + '">' + FALLBACK_EMAIL + '</a>' +
+        ', or call <a href="tel:+12263785926">226 378 5926</a>. Nothing is lost.</p>' +
+      '<textarea class="recover__text" readonly rows="9"></textarea>' +
+      '<button type="button" class="btn btn--light recover__copy">Copy it</button>';
+
+    var box = panel.querySelector('.recover__text');
+    box.value = 'Subject: ' + subject + '\n\n' + body;
+
+    panel.querySelector('.recover__copy').addEventListener('click', function () {
+      var btn = this;
+      box.select();
+      box.setSelectionRange(0, box.value.length);
+      var done = function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy it'; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(box.value).then(done, function () {
+          btn.textContent = 'Press Ctrl+C';
+        });
+      } else {
+        try { document.execCommand('copy'); done(); }
+        catch (err) { btn.textContent = 'Press Ctrl+C'; }
+      }
+    });
+
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
     window.location.href = 'mailto:' + FALLBACK_EMAIL +
-      '?subject=' + encodeURIComponent('Quote request - ' + (data.business || data.name || '')) +
-      '&body='    + encodeURIComponent(lines.join('\n'));
-    say('Opening your email app with the details filled in. If nothing happens, email us at ' +
-        FALLBACK_EMAIL + '.', 'ok');
+      '?subject=' + encodeURIComponent(subject) +
+      '&body='    + encodeURIComponent(body);
+
+    say('Ready to send. See below if your email app did not open.', 'ok');
   }
 
   form.addEventListener('submit', function (e) {

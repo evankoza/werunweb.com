@@ -771,3 +771,94 @@ p:last-child{ margin-bottom:0; }
     mask-image:linear-gradient(to right,#000 68%,transparent 100%);
   }
 }
+
+
+/* ── enquiry recovery ─────────────────────────────────────────────────
+   Shown after a submit when there is no data-endpoint. The mailto is
+   fired as well, but a phone on webmail can swallow it silently, so the
+   enquiry is also put on screen to copy. Never let a lead fall through. */
+
+.recover{
+  margin-top:24px;
+  padding:20px 22px;
+  border:1px solid var(--blue-line);
+  background:var(--blue-soft);
+  border-radius:var(--r);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.recover__lead{
+  margin:0;
+  font-weight:600;
+  color:var(--ink);
+}
+.recover__sub{
+  margin:0;
+  font-size:14px;
+  color:var(--ink-2);
+}
+.recover__sub a{ color:var(--blue); font-weight:500; }
+.recover__text{
+  width:100%;
+  font-family:var(--font-mono);
+  font-size:13px;
+  line-height:1.55;
+  color:var(--ink-2);
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:12px 14px;
+  resize:vertical;
+}
+.recover__copy{ align-self:flex-start; }
+
+/* fine print under the consent checkbox */
+.field__fine{
+  display:block;
+  margin-top:6px;
+  font-size:12.5px;
+  line-height:1.5;
+  color:var(--ink-3);
+}
+.field__fine a{ color:var(--blue); }
+
+/* ── privacy page ─────────────────────────────────────────────────── */
+
+.legal{ padding:calc(var(--nav-h) + 48px) 0 72px; }
+.legal__inner{ max-width:70ch; }
+.legal h1{
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:clamp(28px,5vw,40px);
+  line-height:1.15;
+  color:var(--ink);
+  margin:0 0 8px;
+}
+.legal__date{
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  margin:0 0 32px;
+}
+.legal h2{
+  font-family:var(--font-body);
+  font-weight:650;
+  font-size:17px;
+  color:var(--ink);
+  margin:32px 0 8px;
+}
+.legal p, .legal li{ color:var(--ink-2); line-height:1.65; }
+.legal p{ margin:0 0 14px; }
+.legal ul{ margin:0 0 16px; padding-left:20px; }
+.legal li{ margin-bottom:7px; }
+.legal a{ color:var(--blue); }
+.legal__back{
+  display:inline-block;
+  margin-top:32px;
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--blue);
+}
