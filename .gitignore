@@ -19,3 +19,7 @@
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# local project memory, stays off the public repo
+.assistant/
+CLAUDE.md
