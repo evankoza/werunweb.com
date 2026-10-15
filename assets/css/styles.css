@@ -862,3 +862,17 @@ p:last-child{ margin-bottom:0; }
   font-size:13px;
   color:var(--blue);
 }
+
+/* ---- privacy policy -------------------------------------- */
+.legal h1.section__title{ font-size:clamp(28px,3.6vw,44px); }
+.legal__date{ font-family:var(--font-mono); font-size:13px; color:var(--ink-3); margin-top:12px; }
+.legal h2{
+  font-family:var(--font-display);
+  font-size:clamp(19px,1.8vw,22px); font-weight:600;
+  margin:44px 0 12px;
+}
+.legal p, .legal li{ color:var(--ink-2); line-height:1.7; max-width:68ch; }
+.legal p + p{ margin-top:12px; }
+.legal ul{ padding-left:1.2em; margin:12px 0; }
+.legal li + li{ margin-top:10px; }
+.foot__links a[aria-current="page"]{ color:var(--ink); }

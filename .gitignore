@@ -12,8 +12,8 @@
 /fish3.png
 /fish4.png
 
-# Claude Code local overrides (launch.json IS tracked — it runs the preview)
-.claude/settings.local.json
+# Local editor and preview config
+.claude/
 
 # OS cruft
 Thumbs.db
