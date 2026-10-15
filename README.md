@@ -44,7 +44,8 @@ to a POST. The form includes a honeypot field and accessible validation.
 `#check` reads one page, its `robots.txt` and its `sitemap.xml` through a page
 reader, scores fifteen on-page checks out of 100 and hands the result to the quote
 form. Before it sees real traffic, set `ENDPOINT` at the top of `seo.js` to a proxy
-we control; the public readers it falls back to are rate limited.
+we control (`worker/seo-proxy`, ready to deploy); the public readers it falls back to are
+rate limited.
 
 ## Before outreach
 
