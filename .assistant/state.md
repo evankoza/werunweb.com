@@ -1,8 +1,8 @@
 # State — We Run Web (marketing site)
 
-_As of 2026-10-15._
+_As of 2026-12-18._
 
-**Status:** active
+**Status:** marketing page retired 2026-12-18; index.html only forwards. Restore with `git checkout 50e6c53 -- index.html`
 **Stack:** web, static, html, css, js
 **Repo:** evankoza/werunweb.com
 
