@@ -2,7 +2,7 @@
 
 _As of 2026-12-18._
 
-**Status:** marketing page retired 2026-12-18; index.html only forwards. Restore with `git checkout 50e6c53 -- index.html`
+**Status:** marketing page retired 2026-12-18; index.html is now a different app, copied in by its own publish script. Restore with `git checkout 50e6c53 -- index.html`
 **Stack:** web, static, html, css, js
 **Repo:** evankoza/werunweb.com
 
